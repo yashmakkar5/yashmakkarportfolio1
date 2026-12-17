@@ -33,16 +33,16 @@ const MODE_LABELS: Record<BehaviorMode, string> = {
   4: "Fetch Ball",
 };
 
-// Palette for our Obsidian & Crimson Shiba/Hound (16x16 pixel grid)
+// Palette for our High-Contrast Silver/White & Crimson Husky/Shiba (16x16 pixel grid)
 const PALETTE: Record<string, string> = {
   ".": "transparent",
-  "K": "#0B0B0F", // Deep obsidian outline
-  "D": "#27272E", // Dark charcoal coat
-  "G": "#3F3F4A", // Slate highlight
+  "K": "#18181B", // Crisp dark outline
+  "D": "#D4D4D8", // Bright silver-grey coat (high contrast on #070709)
+  "G": "#FFFFFF", // Pure white highlight
   "W": "#F4F4F6", // Off-white muzzle/chest/paws
   "R": "#E50914", // Crimson collar / ball
-  "N": "#FF4D58", // Bright crimson accent
-  "E": "#FFFFFF", // Eye shine
+  "N": "#FF1723", // Bright crimson accent
+  "E": "#09090B", // Dark expressive eyes
   "P": "#FB7185", // Tongue / inner ear
 };
 
@@ -401,21 +401,16 @@ export default function NekoPet() {
     wallSide: "R" as "L" | "R" | "U" | "D",
   });
 
-  // Load saved preference & respect prefers-reduced-motion
+  // Load saved preference (default visible)
   useEffect(() => {
     const saved = localStorage.getItem("yash_neko_pet_enabled");
     if (saved !== null) {
       setEnabled(saved === "true");
-    } else if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setEnabled(false);
     }
 
-    // Initial position near bottom-right above fold
-    sim.current.x = Math.round(Math.min(window.innerWidth - 96, 180));
-    sim.current.y = Math.round(Math.min(window.innerHeight - 96, 180));
+    // Initial position visibly in viewport
+    sim.current.x = Math.round(Math.min(window.innerWidth - 96, 140));
+    sim.current.y = Math.round(Math.min(window.innerHeight - 96, 140));
     sim.current.targetX = sim.current.x;
     sim.current.targetY = sim.current.y;
   }, []);
@@ -666,8 +661,22 @@ export default function NekoPet() {
         containerRef.current.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
       }
 
-      rafId = requestAnimationFrame(renderFrame);
+      // Draw initial sprite immediately so canvas is never blank on mount
+    const initCtx = canvasRef.current?.getContext("2d");
+    if (initCtx) {
+      initCtx.imageSmoothingEnabled = false;
+      drawSprite(initCtx, SPRITES.sit, false);
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
     };
+
+    // Draw initial sprite immediately so canvas is never blank on mount
+    const initCtx = canvasRef.current?.getContext("2d");
+    if (initCtx) {
+      initCtx.imageSmoothingEnabled = false;
+      drawSprite(initCtx, SPRITES.sit, false);
+    }
 
     rafId = requestAnimationFrame(renderFrame);
     return () => cancelAnimationFrame(rafId);
@@ -752,7 +761,7 @@ export default function NekoPet() {
               ref={canvasRef}
               width={16}
               height={16}
-              className="h-11 w-11 drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]"
+              className="h-12 w-12 drop-shadow-[0_0_10px_rgba(229,9,20,0.45)]"
               style={{ imageRendering: "pixelated" }}
             />
           </button>
