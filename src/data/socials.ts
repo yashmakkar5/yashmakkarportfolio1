@@ -39,7 +39,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: "whatsapp",
     name: "WhatsApp",
-    url: "https://wa.me/919888888888?text=Hi%20Yash,%20saw%20your%20portfolio!",
+    url: "https://wa.me/917740044934?text=Hi%20Yash,%20saw%20your%20portfolio!",
     displayHandle: "Direct Message",
     icon: "PhoneCall",
     description: "Instant chat, quick inquiries, and real-time collaboration",

@@ -29,8 +29,8 @@ export const profileData: ProfileData = {
   portrait: "/images/yash-portrait.jpg",
   portraitPlaceholder: false,
   contactEmail: "yyaasshh555@gmail.com",
-  whatsappNumber: "+91 98888 88888", // Easily customized in src/data/profile.ts
-  whatsappUrl: "https://wa.me/919888888888?text=Hi%20Yash,%20saw%20your%20portfolio!",
+  whatsappNumber: "+91 77400 44934", // Easily customized in src/data/profile.ts
+  whatsappUrl: "https://wa.me/917740044934?text=Hi%20Yash,%20saw%20your%20portfolio!",
   status: {
     text: "Building & Researching Multi-Agent Architectures",
     subtext: "B.E. CSE (AI & ML) Undergrad • CUIET",
